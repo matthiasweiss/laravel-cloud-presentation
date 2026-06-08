@@ -2,14 +2,19 @@ import Slide1Intro from './slide-1-intro';
 import Slide2Why from './slide-2-why';
 import Slide3ThankYou from './slide-3-thank-you';
 
+export interface SlideProps {
+    step: number;
+}
+
 export interface SlideDefinition {
     id: number;
     title: string;
-    component: React.ComponentType;
+    component: React.ComponentType<SlideProps>;
+    steps: number;
 }
 
 export const slides: SlideDefinition[] = [
-    { id: 1, title: 'Introduction', component: Slide1Intro },
-    { id: 2, title: 'Why Laravel Cloud?', component: Slide2Why },
-    { id: 3, title: 'Thank You', component: Slide3ThankYou },
+    { id: 1, title: 'Introduction', component: Slide1Intro, steps: 1 },
+    { id: 2, title: 'Why Laravel Cloud?', component: Slide2Why, steps: 4 },
+    { id: 3, title: 'Thank You', component: Slide3ThankYou, steps: 1 },
 ];

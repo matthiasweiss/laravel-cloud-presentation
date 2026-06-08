@@ -37,6 +37,7 @@ class PresentationController extends Controller
                 'description' => $presentation->description(),
             ],
             'slide' => $slide,
+            'page' => (int) request()->query('page', 1),
         ]);
     }
 }

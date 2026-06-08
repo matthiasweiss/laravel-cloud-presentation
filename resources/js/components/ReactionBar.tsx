@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 const REACTIONS = [
     { emoji: '👍', label: 'Like' },
@@ -20,48 +20,51 @@ interface ReactionBarProps {
 
 export default function ReactionBar({ presentationSlug }: ReactionBarProps) {
     const [floatingReactions, setFloatingReactions] = useState<FloatingReaction[]>([]);
-    const [nextId, setNextId] = useState(0);
+    const nextIdRef = useRef(0);
+
+    const addFloatingReaction = useCallback((emoji: string) => {
+        const id = nextIdRef.current++;
+        const x = Math.random() * 80 + 10;
+
+        setFloatingReactions((prev) => [...prev, { id, emoji, x }]);
+
+        setTimeout(() => {
+            setFloatingReactions((prev) => prev.filter((r) => r.id !== id));
+        }, 2000);
+    }, []);
 
     const addLocalReaction = useCallback(
         (emoji: string) => {
-            const id = nextId;
-            const x = Math.random() * 80 + 10;
+            addFloatingReaction(emoji);
 
-            setNextId((prev) => prev + 1);
-            setFloatingReactions((prev) => [...prev, { id, emoji, x }]);
+            const headers: Record<string, string> = {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '',
+            };
 
-            setTimeout(() => {
-                setFloatingReactions((prev) => prev.filter((r) => r.id !== id));
-            }, 2000);
+            const socketId = window.Echo?.socketId();
+            if (socketId) {
+                headers['X-Socket-ID'] = socketId;
+            }
 
             fetch('/reactions', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json',
-                },
+                headers,
                 body: JSON.stringify({
                     presentation: presentationSlug,
                     emoji,
                 }),
             }).catch(() => {});
         },
-        [nextId, presentationSlug],
+        [presentationSlug, addFloatingReaction],
     );
 
     useEffect(() => {
         const channelName = `presentation.${presentationSlug}`;
 
         const handler = (event: { emoji: string }) => {
-            const id = nextId;
-            const x = Math.random() * 80 + 10;
-
-            setNextId((prev) => prev + 1);
-            setFloatingReactions((prev) => [...prev, { id, emoji: event.emoji, x }]);
-
-            setTimeout(() => {
-                setFloatingReactions((prev) => prev.filter((r) => r.id !== id));
-            }, 2000);
+            addFloatingReaction(event.emoji);
         };
 
         if (!window.Echo) {
@@ -75,7 +78,7 @@ export default function ReactionBar({ presentationSlug }: ReactionBarProps) {
                 window.Echo.leaveChannel(channelName);
             }
         };
-    }, [presentationSlug, nextId]);
+    }, [presentationSlug, addFloatingReaction]);
 
     return (
         <div className="relative">

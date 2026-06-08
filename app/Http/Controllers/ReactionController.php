@@ -16,7 +16,7 @@ class ReactionController extends Controller
         broadcast(new ReactionAdded(
             presentation: $validated['presentation'],
             emoji: $validated['emoji'],
-        ));
+        ))->toOthers();
 
         return response()->json(['ok' => true]);
     }
