@@ -1,0 +1,15 @@
+import Slide1Intro from './slide-1-intro';
+import Slide2Why from './slide-2-why';
+import Slide3ThankYou from './slide-3-thank-you';
+
+export interface SlideDefinition {
+    id: number;
+    title: string;
+    component: React.ComponentType;
+}
+
+export const slides: SlideDefinition[] = [
+    { id: 1, title: 'Introduction', component: Slide1Intro },
+    { id: 2, title: 'Why Laravel Cloud?', component: Slide2Why },
+    { id: 3, title: 'Thank You', component: Slide3ThankYou },
+];

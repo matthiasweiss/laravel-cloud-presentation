@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\Presentation;
+use Inertia\Inertia;
+
+class PresentationController extends Controller
+{
+    public function index()
+    {
+        $presentations = collect(Presentation::cases())->map(fn (Presentation $p) => [
+            'slug' => $p->value,
+            'label' => $p->label(),
+            'description' => $p->description(),
+        ]);
+
+        return Inertia::render('presentations/index', [
+            'presentations' => $presentations,
+        ]);
+    }
+
+    public function show(Presentation $presentation)
+    {
+        return redirect()->route('presentations.slide', [
+            'presentation' => $presentation->value,
+            'slide' => 1,
+        ]);
+    }
+
+    public function slide(Presentation $presentation, int $slide)
+    {
+        return Inertia::render($presentation->component(), [
+            'presentation' => [
+                'slug' => $presentation->value,
+                'label' => $presentation->label(),
+                'description' => $presentation->description(),
+            ],
+            'slide' => $slide,
+        ]);
+    }
+}
