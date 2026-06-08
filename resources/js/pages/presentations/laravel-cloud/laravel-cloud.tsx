@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
 import { Head, router } from '@inertiajs/react';
+import { useCallback, useEffect, useState } from 'react';
+import ReactionBar from '@/components/ReactionBar';
+import Sidebar from '@/components/Sidebar';
 import { cn } from '@/lib/utils';
 import { slides } from './slides';
-import Sidebar from '@/components/Sidebar';
-import ReactionBar from '@/components/ReactionBar';
 
 interface PresentationProps {
     presentation: {
@@ -25,7 +25,10 @@ export default function LaravelCloud({ presentation, slide }: PresentationProps)
 
     const goToSlide = useCallback(
         (slideNumber: number) => {
-            if (slideNumber < 1 || slideNumber > slides.length) return;
+            if (slideNumber < 1 || slideNumber > slides.length) {
+                return;
+            }
+
             router.visit(`/${presentation.slug}/${slideNumber}`, {
                 preserveState: true,
                 preserveScroll: true,
@@ -41,20 +44,29 @@ export default function LaravelCloud({ presentation, slide }: PresentationProps)
                     e.preventDefault();
                     toggleSidebar();
                 }
+
                 return;
             }
+
             if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
                 e.preventDefault();
-                if (slide < slides.length) goToSlide(slide + 1);
+
+                if (slide < slides.length) {
+                    goToSlide(slide + 1);
+                }
             } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
                 e.preventDefault();
-                if (slide > 1) goToSlide(slide - 1);
+
+                if (slide > 1) {
+                    goToSlide(slide - 1);
+                }
             } else if (e.key === 'Escape') {
                 router.visit('/');
             }
         }
 
         document.addEventListener('keydown', handleKeyDown);
+
         return () => document.removeEventListener('keydown', handleKeyDown);
     }, [slide, goToSlide, toggleSidebar]);
 
@@ -69,6 +81,7 @@ export default function LaravelCloud({ presentation, slide }: PresentationProps)
     return (
         <>
             <Head title={`${presentation.label} — Slide ${slide}`} />
+
             <div className="flex h-screen flex-col bg-[#0a0a0a] text-white">
                 <Sidebar
                     slides={slides}

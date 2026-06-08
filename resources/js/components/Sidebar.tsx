@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { cn } from '@/lib/utils';
 import type { SlideDefinition } from '@/pages/presentations/laravel-cloud/slides';
@@ -12,20 +11,6 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ slides, currentSlide, presentationSlug, visible, onClose }: SidebarProps) {
-    useEffect(() => {
-        function handleKeyDown(e: KeyboardEvent) {
-            if (e.ctrlKey || e.metaKey) {
-                if (e.key === 'b' || e.key === 'B') {
-                    e.preventDefault();
-                    onClose();
-                }
-            }
-        }
-
-        document.addEventListener('keydown', handleKeyDown);
-        return () => document.removeEventListener('keydown', handleKeyDown);
-    }, [onClose]);
-
     return (
         <aside
             className={cn(

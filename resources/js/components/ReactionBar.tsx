@@ -26,6 +26,7 @@ export default function ReactionBar({ presentationSlug }: ReactionBarProps) {
         (emoji: string) => {
             const id = nextId;
             const x = Math.random() * 80 + 10;
+
             setNextId((prev) => prev + 1);
             setFloatingReactions((prev) => [...prev, { id, emoji, x }]);
 
@@ -37,7 +38,7 @@ export default function ReactionBar({ presentationSlug }: ReactionBarProps) {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Accept': 'application/json',
+                    Accept: 'application/json',
                 },
                 body: JSON.stringify({
                     presentation: presentationSlug,
@@ -49,11 +50,12 @@ export default function ReactionBar({ presentationSlug }: ReactionBarProps) {
     );
 
     useEffect(() => {
-        const channel = `presentation.${presentationSlug}`;
+        const channelName = `presentation.${presentationSlug}`;
 
         const handler = (event: { emoji: string }) => {
             const id = nextId;
             const x = Math.random() * 80 + 10;
+
             setNextId((prev) => prev + 1);
             setFloatingReactions((prev) => [...prev, { id, emoji: event.emoji, x }]);
 
@@ -62,14 +64,15 @@ export default function ReactionBar({ presentationSlug }: ReactionBarProps) {
             }, 2000);
         };
 
-        let echoChannel: ReturnType<typeof window.Echo?.channel>;
-        if (window.Echo) {
-            echoChannel = window.Echo.channel(channel).listen('.reaction.added', handler);
+        if (!window.Echo) {
+            return;
         }
 
+        window.Echo.channel(channelName).listen('.reaction.added', handler);
+
         return () => {
-            if (echoChannel && window.Echo) {
-                window.Echo.leaveChannel(channel);
+            if (window.Echo) {
+                window.Echo.leaveChannel(channelName);
             }
         };
     }, [presentationSlug, nextId]);
