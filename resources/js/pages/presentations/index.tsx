@@ -22,7 +22,7 @@ export default function PresentationsIndex({ presentations }: Props) {
                     {presentations.map((p) => (
                         <Link
                             key={p.slug}
-                            href={`/${p.slug}`}
+                            href={`/presentations/${p.slug}`}
                             className="group block rounded-xl border border-neutral-800 bg-neutral-900 p-6 transition-all hover:border-neutral-600 hover:bg-neutral-800"
                         >
                             <h2 className="text-lg font-medium group-hover:text-white">

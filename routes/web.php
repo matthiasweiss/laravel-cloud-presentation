@@ -9,8 +9,10 @@ Route::post('/reactions', [ReactionController::class, 'store'])->name('reactions
 
 Route::get('/', [PresentationController::class, 'index'])->name('presentations.index');
 
-Route::get('/{presentation}', [PresentationController::class, 'show'])->name('presentations.show');
+Route::get('/presentations/{presentation}', [PresentationController::class, 'show'])->name('presentations.show');
 
-Route::get('/{presentation}/{slide}', [PresentationController::class, 'slide'])
+Route::get('/presentations/{presentation}/reactions', [PresentationController::class, 'reactions'])->name('presentations.reactions');
+
+Route::get('/presentations/{presentation}/slides/{slide}', [PresentationController::class, 'slide'])
     ->where('slide', '[0-9]+')
     ->name('presentations.slide');

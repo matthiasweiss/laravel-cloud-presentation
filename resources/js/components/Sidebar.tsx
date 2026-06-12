@@ -33,7 +33,7 @@ export default function Sidebar({ slides, currentSlide, presentationSlug, visibl
                 {slides.map((slide) => (
                     <Link
                         key={slide.id}
-                        href={`/${presentationSlug}/${slide.id}`}
+                        href={`/presentations/${presentationSlug}/slides/${slide.id}`}
                         preserveState
                         preserveScroll
                         className={cn(

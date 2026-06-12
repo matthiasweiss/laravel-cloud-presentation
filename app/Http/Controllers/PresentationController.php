@@ -28,6 +28,16 @@ class PresentationController extends Controller
         ]);
     }
 
+    public function reactions(Presentation $presentation)
+    {
+        return Inertia::render('presentations/laravel-cloud/reactions', [
+            'presentation' => [
+                'slug' => $presentation->value,
+                'label' => $presentation->label(),
+            ],
+        ]);
+    }
+
     public function slide(Presentation $presentation, int $slide)
     {
         return Inertia::render($presentation->component(), [
