@@ -1,7 +1,6 @@
 import { Link } from '@inertiajs/react';
-import type { SlideProps } from './slides';
 
-export default function Slide3ThankYou(_props: SlideProps) {
+export default function Slide3ThankYou() {
     return (
         <div className="flex h-full flex-col items-center justify-center text-center">
             <h2 className="text-5xl font-bold text-white">Thank You!</h2>

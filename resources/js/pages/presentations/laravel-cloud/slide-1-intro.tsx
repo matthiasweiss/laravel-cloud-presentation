@@ -1,6 +1,4 @@
-import type { SlideProps } from './slides';
-
-export default function Slide1Intro(_props: SlideProps) {
+export default function Slide1Intro() {
     return (
         <div className="flex h-full flex-col items-center justify-center text-center">
             <h1 className="text-6xl font-bold tracking-tight text-white">

@@ -1,5 +1,11 @@
 import { Head, router } from '@inertiajs/react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+    type SetStateAction,
+    useCallback,
+    useEffect,
+    useRef,
+    useState,
+} from 'react';
 import Sidebar from '@/components/Sidebar';
 import { cn } from '@/lib/utils';
 import { slides } from './slides';
@@ -14,14 +20,8 @@ interface PresentationProps {
     page?: number;
 }
 
-function getPageStep(): number {
-    const params = new URLSearchParams(window.location.search);
-    const p = params.get('page');
-    if (p) {
-        const n = parseInt(p, 10);
-        if (!isNaN(n) && n >= 1) return n - 1;
-    }
-    return 0;
+function getInitialStep(page?: number): number {
+    return Math.max((page ?? 1) - 1, 0);
 }
 
 interface FloatingReaction {
@@ -37,7 +37,10 @@ export default function LaravelCloud({
 }: PresentationProps) {
     const [sidebarVisible, setSidebarVisible] = useState(false);
     const [footerVisible, setFooterVisible] = useState(true);
-    const [step, setStep] = useState(() => (initialPage ?? 1) - 1);
+    const [stepState, setStepState] = useState(() => ({
+        slide,
+        step: getInitialStep(initialPage),
+    }));
     const [floatingReactions, setFloatingReactions] = useState<
         FloatingReaction[]
     >([]);
@@ -54,6 +57,25 @@ export default function LaravelCloud({
     const toggleFooter = useCallback(() => {
         setFooterVisible((v) => !v);
     }, []);
+
+    const step =
+        stepState.slide === slide ? stepState.step : getInitialStep(initialPage);
+
+    const setStep = useCallback(
+        (value: SetStateAction<number>) => {
+            setStepState((current) => {
+                const currentStep =
+                    current.slide === slide
+                        ? current.step
+                        : getInitialStep(initialPage);
+                const nextStep =
+                    typeof value === 'function' ? value(currentStep) : value;
+
+                return { slide, step: nextStep };
+            });
+        },
+        [initialPage, slide],
+    );
 
     const addFloatingReaction = useCallback((emoji: string) => {
         const id = nextIdRef.current++;
@@ -110,10 +132,6 @@ export default function LaravelCloud({
     );
 
     useEffect(() => {
-        setStep(getPageStep());
-    }, [slide]);
-
-    useEffect(() => {
         syncUrlStep(step);
     }, [step, syncUrlStep]);
 
@@ -157,7 +175,7 @@ export default function LaravelCloud({
         document.addEventListener('keydown', handleKeyDown);
 
         return () => document.removeEventListener('keydown', handleKeyDown);
-    }, [slide, step, maxSteps, goToSlide, toggleSidebar, toggleFooter]);
+    }, [slide, step, maxSteps, goToSlide, toggleSidebar, toggleFooter, setStep]);
 
     if (!SlideComponent) {
         return (
