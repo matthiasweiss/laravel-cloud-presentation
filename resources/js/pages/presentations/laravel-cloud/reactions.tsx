@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import ReactionBar from '@/components/ReactionBar';
+import ReactionBar from '@/components/reaction-bar';
 
 interface ReactionsProps {
     presentation: {

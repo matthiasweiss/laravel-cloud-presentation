@@ -6,7 +6,7 @@ import {
     useRef,
     useState,
 } from 'react';
-import Sidebar from '@/components/Sidebar';
+import Sidebar from '@/components/sidebar';
 import { cn } from '@/lib/utils';
 import { slides } from './slides';
 
@@ -201,7 +201,9 @@ export default function LaravelCloud({
         <>
             <Head title={`${presentation.label} — Slide ${slide}`} />
 
-            <div className="flex h-screen flex-col bg-[#0a0a0a] text-white">
+            <div className="relative flex h-screen flex-col overflow-hidden bg-neutral-950 text-white">
+                <div className="pointer-events-none absolute inset-0 bg-[image:repeating-linear-gradient(315deg,_var(--pattern-fg)_0,_var(--pattern-fg)_1px,_transparent_0,_transparent_50%)] bg-[size:14px_14px] bg-fixed [--pattern-fg:rgb(255_255_255_/_0.1)]" />
+
                 <Sidebar
                     slides={slides}
                     currentSlide={slide}
@@ -212,24 +214,24 @@ export default function LaravelCloud({
 
                 <div
                     className={cn(
-                        'flex flex-1 flex-col transition-all duration-200',
+                        'relative flex flex-1 flex-col transition-all duration-200',
                         sidebarVisible && 'ml-64',
                     )}
                 >
-                    <main className="flex flex-1 items-center justify-center p-8">
-                        <div className="h-full w-full max-w-5xl">
+                    <main className="flex flex-1 items-center justify-center p-4">
+                        <div className="relative aspect-video w-full max-w-[min(96vw,calc((100vh-2rem)*16/9))] overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a] shadow-2xl">
                             <SlideComponent
                                 step={step}
                                 reactionsUrl={reactionsUrl}
                             />
+
+                            {footerVisible && (
+                                <div className="absolute right-5 bottom-4 text-sm text-neutral-600">
+                                    {slide}/{slides.length}
+                                </div>
+                            )}
                         </div>
                     </main>
-
-                    {footerVisible && (
-                        <div className="absolute right-4 bottom-4 text-xs text-neutral-600">
-                            {slide}/{slides.length}
-                        </div>
-                    )}
                 </div>
 
                 <div className="pointer-events-none fixed inset-x-0 bottom-0 h-40 overflow-hidden">
