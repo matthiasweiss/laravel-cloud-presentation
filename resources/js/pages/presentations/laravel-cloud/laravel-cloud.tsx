@@ -59,7 +59,9 @@ export default function LaravelCloud({
     }, []);
 
     const step =
-        stepState.slide === slide ? stepState.step : getInitialStep(initialPage);
+        stepState.slide === slide
+            ? stepState.step
+            : getInitialStep(initialPage);
 
     const setStep = useCallback(
         (value: SetStateAction<number>) => {
@@ -175,7 +177,15 @@ export default function LaravelCloud({
         document.addEventListener('keydown', handleKeyDown);
 
         return () => document.removeEventListener('keydown', handleKeyDown);
-    }, [slide, step, maxSteps, goToSlide, toggleSidebar, toggleFooter, setStep]);
+    }, [
+        slide,
+        step,
+        maxSteps,
+        goToSlide,
+        toggleSidebar,
+        toggleFooter,
+        setStep,
+    ]);
 
     if (!SlideComponent) {
         return (
