@@ -42,23 +42,25 @@ export default function Slide4Tweet() {
     return (
         <div
             ref={containerRef}
-            className="grid h-full grid-cols-2 items-center gap-10 px-40"
+            className="grid h-full grid-cols-2 items-center gap-10 px-16 lg:px-40"
         >
             <div className="text-left">
                 <h2 className="text-4xl font-bold text-white">
                     Regarding cold starts
                 </h2>
-                <ul className="mt-6 list-disc space-y-4 pl-6 text-xl leading-relaxed text-neutral-300">
-                    <li>New queue workers can take 10+ seconds to spin up.</li>
-                    <li>
-                        That delay matters most for low-volume queues that scale
-                        to zero.
-                    </li>
-                    <li>Will probably be fixed very soon</li>
-                </ul>
-                <ExternalLink href={blogUrl} className="mt-6">
-                    {blogUrl}
-                </ExternalLink>
+                <div className="flex flex-col gap-4">
+                    <ul className="mt-6 list-disc space-y-4 pl-6 text-xl leading-relaxed text-neutral-300">
+                        <li>
+                            New queue workers can take 10+ seconds to spin up.
+                        </li>
+                        <li>
+                            That delay matters most for low-volume queues that
+                            scale to zero.
+                        </li>
+                        <li>Will probably be fixed very soon</li>
+                    </ul>
+                    <ExternalLink href={blogUrl}>Laravel Blog</ExternalLink>
+                </div>
             </div>
 
             <div className="flex justify-end">
