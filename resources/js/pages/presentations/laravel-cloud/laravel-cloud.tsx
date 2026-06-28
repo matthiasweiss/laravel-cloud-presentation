@@ -1,6 +1,5 @@
-import { Head, router, usePage } from '@inertiajs/react';
-import { useCallback, useEffect, useState } from 'react';
-import ReactionBar from '@/components/ReactionBar';
+import { Head, router } from '@inertiajs/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Sidebar from '@/components/Sidebar';
 import { cn } from '@/lib/utils';
 import { slides } from './slides';
@@ -25,9 +24,18 @@ function getPageStep(): number {
     return 0;
 }
 
+interface FloatingReaction {
+    id: number;
+    emoji: string;
+    x: number;
+}
+
 export default function LaravelCloud({ presentation, slide, page: initialPage }: PresentationProps) {
     const [sidebarVisible, setSidebarVisible] = useState(false);
+    const [footerVisible, setFooterVisible] = useState(true);
     const [step, setStep] = useState(() => (initialPage ?? 1) - 1);
+    const [floatingReactions, setFloatingReactions] = useState<FloatingReaction[]>([]);
+    const nextIdRef = useRef(0);
     const currentSlideIndex = slide - 1;
     const currentSlideDef = slides[currentSlideIndex];
     const SlideComponent = currentSlideDef?.component;
@@ -36,6 +44,33 @@ export default function LaravelCloud({ presentation, slide, page: initialPage }:
     const toggleSidebar = useCallback(() => {
         setSidebarVisible((v) => !v);
     }, []);
+
+    const toggleFooter = useCallback(() => {
+        setFooterVisible((v) => !v);
+    }, []);
+
+    const addFloatingReaction = useCallback((emoji: string) => {
+        const id = nextIdRef.current++;
+        const x = Math.random() * 80 + 10;
+        setFloatingReactions((prev) => [...prev, { id, emoji, x }]);
+        setTimeout(() => {
+            setFloatingReactions((prev) => prev.filter((r) => r.id !== id));
+        }, 2000);
+    }, []);
+
+    useEffect(() => {
+        const channelName = `presentation.${presentation.slug}`;
+        const handler = (event: { emoji: string }) => {
+            addFloatingReaction(event.emoji);
+        };
+        if (!window.Echo) return;
+        window.Echo.channel(channelName).listen('.reaction.added', handler);
+        return () => {
+            if (window.Echo) {
+                window.Echo.leaveChannel(channelName);
+            }
+        };
+    }, [presentation.slug, addFloatingReaction]);
 
     const syncUrlStep = useCallback((newStep: number) => {
         const url = new URL(window.location.href);
@@ -54,7 +89,7 @@ export default function LaravelCloud({ presentation, slide, page: initialPage }:
             }
 
             const url = new URL(window.location.href);
-            url.pathname = `/${presentation.slug}/${slideNumber}`;
+            url.pathname = `/presentations/${presentation.slug}/slides/${slideNumber}`;
             if (initialStep > 0) {
                 url.searchParams.set('page', String(initialStep + 1));
             } else {
@@ -82,6 +117,7 @@ export default function LaravelCloud({ presentation, slide, page: initialPage }:
                 if (e.key === 'b' || e.key === 'B') {
                     e.preventDefault();
                     toggleSidebar();
+                    toggleFooter();
                 }
 
                 return;
@@ -111,7 +147,7 @@ export default function LaravelCloud({ presentation, slide, page: initialPage }:
         document.addEventListener('keydown', handleKeyDown);
 
         return () => document.removeEventListener('keydown', handleKeyDown);
-    }, [slide, step, maxSteps, goToSlide, toggleSidebar]);
+    }, [slide, step, maxSteps, goToSlide, toggleSidebar, toggleFooter]);
 
     if (!SlideComponent) {
         return (
@@ -141,47 +177,26 @@ export default function LaravelCloud({ presentation, slide, page: initialPage }:
                         </div>
                     </main>
 
-                    <footer className="flex items-center justify-between border-t border-neutral-800 px-4 py-2">
-                        <div className="flex items-center gap-2 text-xs text-neutral-500">
-                            <button
-                                onClick={() => {
-                                    if (step > 0) {
-                                        setStep((s) => s - 1);
-                                    } else {
-                                        const prevIdx = slide - 2;
-                                        if (prevIdx >= 0) goToSlide(slide - 1, slides[prevIdx].steps - 1);
-                                    }
-                                }}
-                                disabled={slide <= 1 && step <= 0}
-                                className="rounded-md border border-neutral-700 px-3 py-1 transition-colors hover:border-neutral-500 hover:text-neutral-300 disabled:opacity-30 disabled:hover:border-neutral-700 disabled:hover:text-neutral-500"
-                            >
-                                Prev
-                            </button>
-                            <span>
-                                {slide} / {slides.length}
-                                {maxSteps > 1 && (
-                                    <span className="ml-1 text-neutral-600">
-                                        &middot; {step + 1}/{maxSteps}
-                                    </span>
-                                )}
-                            </span>
-                            <button
-                                onClick={() => {
-                                    if (step < maxSteps - 1) {
-                                        setStep((s) => s + 1);
-                                    } else {
-                                        goToSlide(slide + 1, 0);
-                                    }
-                                }}
-                                disabled={slide >= slides.length && step >= maxSteps - 1}
-                                className="rounded-md border border-neutral-700 px-3 py-1 transition-colors hover:border-neutral-500 hover:text-neutral-300 disabled:opacity-30 disabled:hover:border-neutral-700 disabled:hover:text-neutral-500"
-                            >
-                                Next
-                            </button>
+                    {footerVisible && (
+                        <div className="absolute bottom-4 right-4 text-xs text-neutral-600">
+                            {slide}/{slides.length}
                         </div>
+                    )}
+                </div>
 
-                        <ReactionBar presentationSlug={presentation.slug} />
-                    </footer>
+                <div className="pointer-events-none fixed inset-x-0 bottom-0 h-40 overflow-hidden">
+                    {floatingReactions.map((reaction) => (
+                        <span
+                            key={reaction.id}
+                            className="absolute animate-float-up text-4xl"
+                            style={{
+                                left: `${reaction.x}%`,
+                                bottom: '10px',
+                            }}
+                        >
+                            {reaction.emoji}
+                        </span>
+                    ))}
                 </div>
             </div>
         </>

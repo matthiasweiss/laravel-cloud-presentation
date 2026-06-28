@@ -1,0 +1,79 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: testing
+    strategy:
+      matrix:
+        php-version: ["8.5"]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: composer:v2
+          coverage: xdebug
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install Backend Dependencies
+        run: composer install --no-ansi --no-interaction --no-progress --prefer-dist --optimize-autoloader
+
+      - name: Install Frontend Dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Copy Environment File
+        run: cp .env.example .env
+
+      - name: Generate Application Key
+        run: php artisan key:generate
+
+      - name: Formatting Checks PHP
+        run: composer format:check
+
+      - name: Tests
+        run: composer test
+
+      - name: Formatting Checks Frontend
+        run: bun run format:check
+
+      - name: Lint Frontend
+        run: bun run lint
+
+      - name: Type-check and Build Assets
+        run: bun run build
+
+      - name: Trigger deployment
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          CLOUD_TOKEN: ${{ secrets.CLOUD_TOKEN }}
+          CLOUD_ORGANIZATIN_ID: ${{ secrets.CLOUD_ORGANIZATIN_ID }}
+          CLOUD_APPLICATION_ID: ${{ secrets.CLOUD_APPLICATION_ID }}
+        run: |
+          composer global require laravel/cloud-cli
+          export PATH="$(composer global config bin-dir --absolute --quiet):$PATH"
+          mkdir -p ~/.config/cloud .cloud
+          printf '{ "api_tokens": %s }\n' "$CLOUD_TOKEN" > ~/.config/cloud/config.json
+          jq -n \
+            --arg organization_id "$CLOUD_ORGANIZATIN_ID" \
+            --arg application_id "$CLOUD_APPLICATION_ID" \
+            '{ organization_id: $organization_id, application_id: $application_id }' > .cloud/config.json
+          cloud deploy
