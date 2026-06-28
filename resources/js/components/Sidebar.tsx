@@ -10,7 +10,13 @@ interface SidebarProps {
     onClose: () => void;
 }
 
-export default function Sidebar({ slides, currentSlide, presentationSlug, visible, onClose }: SidebarProps) {
+export default function Sidebar({
+    slides,
+    currentSlide,
+    presentationSlug,
+    visible,
+    onClose,
+}: SidebarProps) {
     return (
         <aside
             className={cn(
@@ -19,13 +25,25 @@ export default function Sidebar({ slides, currentSlide, presentationSlug, visibl
             )}
         >
             <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-3">
-                <span className="text-sm font-medium text-neutral-400">Slides</span>
+                <span className="text-sm font-medium text-neutral-400">
+                    Slides
+                </span>
                 <button
                     onClick={onClose}
                     className="rounded-md p-1 text-neutral-500 transition-colors hover:bg-neutral-800 hover:text-neutral-300"
                 >
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    <svg
+                        className="h-4 w-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M6 18L18 6M6 6l12 12"
+                        />
                     </svg>
                 </button>
             </div>
@@ -43,7 +61,9 @@ export default function Sidebar({ slides, currentSlide, presentationSlug, visibl
                                 : 'text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200',
                         )}
                     >
-                        <span className="mr-2 text-neutral-600">{slide.id}.</span>
+                        <span className="mr-2 text-neutral-600">
+                            {slide.id}.
+                        </span>
                         {slide.title}
                     </Link>
                 ))}

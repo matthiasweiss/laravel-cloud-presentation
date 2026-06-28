@@ -30,11 +30,17 @@ interface FloatingReaction {
     x: number;
 }
 
-export default function LaravelCloud({ presentation, slide, page: initialPage }: PresentationProps) {
+export default function LaravelCloud({
+    presentation,
+    slide,
+    page: initialPage,
+}: PresentationProps) {
     const [sidebarVisible, setSidebarVisible] = useState(false);
     const [footerVisible, setFooterVisible] = useState(true);
     const [step, setStep] = useState(() => (initialPage ?? 1) - 1);
-    const [floatingReactions, setFloatingReactions] = useState<FloatingReaction[]>([]);
+    const [floatingReactions, setFloatingReactions] = useState<
+        FloatingReaction[]
+    >([]);
     const nextIdRef = useRef(0);
     const currentSlideIndex = slide - 1;
     const currentSlideDef = slides[currentSlideIndex];
@@ -123,7 +129,11 @@ export default function LaravelCloud({ presentation, slide, page: initialPage }:
                 return;
             }
 
-            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+            if (
+                e.key === 'ArrowRight' ||
+                e.key === 'ArrowDown' ||
+                e.key === ' '
+            ) {
                 e.preventDefault();
 
                 if (step < maxSteps - 1) {
@@ -170,7 +180,12 @@ export default function LaravelCloud({ presentation, slide, page: initialPage }:
                     onClose={toggleSidebar}
                 />
 
-                <div className={cn('flex flex-1 flex-col transition-all duration-200', sidebarVisible && 'ml-64')}>
+                <div
+                    className={cn(
+                        'flex flex-1 flex-col transition-all duration-200',
+                        sidebarVisible && 'ml-64',
+                    )}
+                >
                     <main className="flex flex-1 items-center justify-center p-8">
                         <div className="h-full w-full max-w-5xl">
                             <SlideComponent step={step} />
@@ -178,7 +193,7 @@ export default function LaravelCloud({ presentation, slide, page: initialPage }:
                     </main>
 
                     {footerVisible && (
-                        <div className="absolute bottom-4 right-4 text-xs text-neutral-600">
+                        <div className="absolute right-4 bottom-4 text-xs text-neutral-600">
                             {slide}/{slides.length}
                         </div>
                     )}

@@ -19,7 +19,9 @@ interface ReactionBarProps {
 }
 
 export default function ReactionBar({ presentationSlug }: ReactionBarProps) {
-    const [floatingReactions, setFloatingReactions] = useState<FloatingReaction[]>([]);
+    const [floatingReactions, setFloatingReactions] = useState<
+        FloatingReaction[]
+    >([]);
     const nextIdRef = useRef(0);
 
     const addFloatingReaction = useCallback((emoji: string) => {
@@ -40,7 +42,10 @@ export default function ReactionBar({ presentationSlug }: ReactionBarProps) {
             const headers: Record<string, string> = {
                 'Content-Type': 'application/json',
                 Accept: 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '',
+                'X-CSRF-TOKEN':
+                    document
+                        .querySelector('meta[name="csrf-token"]')
+                        ?.getAttribute('content') ?? '',
             };
 
             const socketId = window.Echo?.socketId();
