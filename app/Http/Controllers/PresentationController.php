@@ -40,6 +40,10 @@ class PresentationController extends Controller
 
     public function slide(Presentation $presentation, int $slide)
     {
+        $reactionsPath = route('presentations.reactions', [
+            'presentation' => $presentation->value,
+        ], false);
+
         return Inertia::render($presentation->component(), [
             'presentation' => [
                 'slug' => $presentation->value,
@@ -48,6 +52,7 @@ class PresentationController extends Controller
             ],
             'slide' => $slide,
             'page' => (int) request()->query('page', 1),
+            'reactionsUrl' => rtrim(config('app.host'), '/').$reactionsPath,
         ]);
     }
 }

@@ -18,6 +18,7 @@ interface PresentationProps {
     };
     slide: number;
     page?: number;
+    reactionsUrl: string;
 }
 
 function getInitialStep(page?: number): number {
@@ -34,6 +35,7 @@ export default function LaravelCloud({
     presentation,
     slide,
     page: initialPage,
+    reactionsUrl,
 }: PresentationProps) {
     const [sidebarVisible, setSidebarVisible] = useState(false);
     const [footerVisible, setFooterVisible] = useState(true);
@@ -216,7 +218,10 @@ export default function LaravelCloud({
                 >
                     <main className="flex flex-1 items-center justify-center p-8">
                         <div className="h-full w-full max-w-5xl">
-                            <SlideComponent step={step} />
+                            <SlideComponent
+                                step={step}
+                                reactionsUrl={reactionsUrl}
+                            />
                         </div>
                     </main>
 
