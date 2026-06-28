@@ -1,8 +1,11 @@
-import Slide1Intro from './slide-1-intro';
-import Slide2Why from './slide-2-why';
-import Slide3Reactions from './slide-3-reactions';
-import Slide3ThankYou from './slide-3-thank-you';
-import Slide4Tweet from './slide-4-tweet';
+import AboutMe from './about-me';
+import Background from './background';
+import HeadsUp from './heads-up';
+import ReactionsSlide from './reactions-slide';
+import ThankYou from './thank-you';
+import Title from './title';
+import Tweet from './tweet';
+import WhyLaravelCloud from './why-laravel-cloud';
 
 export interface SlideProps {
     step: number;
@@ -17,9 +20,12 @@ export interface SlideDefinition {
 }
 
 export const slides: SlideDefinition[] = [
-    { id: 1, title: 'Introduction', component: Slide1Intro, steps: 1 },
-    { id: 2, title: 'Why Laravel Cloud?', component: Slide2Why, steps: 4 },
-    { id: 3, title: 'Reactions', component: Slide3Reactions, steps: 1 },
-    { id: 4, title: 'Taylor Tweet', component: Slide4Tweet, steps: 1 },
-    { id: 5, title: 'Thank You', component: Slide3ThankYou, steps: 1 },
+    { id: 1, title: 'Title', component: Title, steps: 1 },
+    { id: 2, title: 'Introduction', component: AboutMe, steps: 1 },
+    { id: 3, title: 'Background', component: Background, steps: 1 },
+    { id: 4, title: 'What this is', component: HeadsUp, steps: 1 },
+    { id: 5, title: 'Why Laravel Cloud?', component: WhyLaravelCloud, steps: 1 },
+    { id: 6, title: 'Reactions', component: ReactionsSlide, steps: 1 },
+    { id: 7, title: 'Taylor Tweet', component: Tweet, steps: 1 },
+    { id: 8, title: 'Thank You', component: ThankYou, steps: 1 },
 ];

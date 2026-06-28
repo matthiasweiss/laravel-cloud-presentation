@@ -15,7 +15,7 @@ const tweetUrl = 'https://x.com/taylorotwell/status/2068467375486255495';
 const blogUrl =
     'https://laravel.com/blog/managed-queues-autoscaling-queue-workers-on-laravel-cloud';
 
-export default function Slide4Tweet() {
+export default function Tweet() {
     const containerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {

@@ -1,6 +1,6 @@
 import type { SlideProps } from './slides';
 
-export default function Slide3Reactions({ reactionsUrl }: SlideProps) {
+export default function ReactionsSlide({ reactionsUrl }: SlideProps) {
     const barcodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=16&data=${encodeURIComponent(reactionsUrl)}`;
 
     return (
