@@ -22,7 +22,7 @@ class ReactionAdded implements ShouldBroadcast
     public function broadcastOn(): array
     {
         return [
-            new Channel('presentation.' . $this->presentation),
+            new Channel('presentation.'.$this->presentation),
         ];
     }
 
