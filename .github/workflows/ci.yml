@@ -78,8 +78,8 @@ jobs:
       #       '{ organization_id: $organization_id, application_id: $application_id }' > .cloud/config.json
       #     cloud deploy
 
-      - name: Trigger deployment
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        env:
-          CLOUD_DEPLOYMENT_URL: ${{ secrets.CLOUD_DEPLOYMENT_URL }}
-        run: curl --fail --silent --show-error --location --max-redirs 0 --request POST "$CLOUD_DEPLOYMENT_URL"
+      # - name: Trigger deployment
+      #   if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      #   env:
+      #     CLOUD_DEPLOYMENT_URL: ${{ secrets.CLOUD_DEPLOYMENT_URL }}
+      #   run: curl --fail --silent --show-error --location --max-redirs 0 --request POST "$CLOUD_DEPLOYMENT_URL"
