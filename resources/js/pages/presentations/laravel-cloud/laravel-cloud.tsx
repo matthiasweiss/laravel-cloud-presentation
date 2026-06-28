@@ -171,8 +171,6 @@ export default function LaravelCloud({
                 } else if (slide > 1) {
                     goToSlide(slide - 1, slides[slide - 2].steps - 1);
                 }
-            } else if (e.key === 'Escape') {
-                router.visit('/');
             }
         }
 

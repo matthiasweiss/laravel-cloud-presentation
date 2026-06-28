@@ -1,13 +1,17 @@
 import AboutMe from './about-me';
 import Background from './background';
-import LetsSeeIfItIsThisSimple from './lets-see-if-it-is-this-simple';
 import CommonDeploymentOptions from './common-deployment-options';
+import Comparison from './comparison';
+import LetsSeeIfItIsThisSimple from './lets-see-if-it-is-this-simple';
 import HeadsUp from './heads-up';
 import HowCanWeDeployLaravelApps from './how-can-we-deploy-laravel-apps';
 import ReactionsSlide from './reactions-slide';
+import ShouldITryIt from './should-i-try-it';
+import SocialLinks from './social-links';
 import ThankYou from './thank-you';
 import Title from './title';
 import Tweet from './tweet';
+import WhatIsLaravelCloud from './what-is-laravel-cloud';
 
 export interface SlideProps {
     step: number;
@@ -28,23 +32,37 @@ export const slides: SlideDefinition[] = [
     { id: 4, title: 'What this is', component: HeadsUp, steps: 1 },
     {
         id: 5,
+        title: 'What is Laravel Cloud?',
+        component: WhatIsLaravelCloud,
+        steps: 1,
+    },
+    {
+        id: 6,
         title: 'How can we deploy Laravel apps?',
         component: HowCanWeDeployLaravelApps,
         steps: 1,
     },
     {
-        id: 6,
+        id: 7,
         title: 'Common deployment options',
         component: CommonDeploymentOptions,
         steps: 2,
     },
     {
-        id: 7,
+        id: 8,
         title: "Let's see if it is this simple!",
         component: LetsSeeIfItIsThisSimple,
         steps: 1,
     },
-    { id: 8, title: 'Reactions', component: ReactionsSlide, steps: 1 },
-    { id: 9, title: 'Taylor Tweet', component: Tweet, steps: 1 },
-    { id: 10, title: 'Thank You', component: ThankYou, steps: 1 },
+    { id: 9, title: 'Reactions', component: ReactionsSlide, steps: 1 },
+    { id: 10, title: 'Taylor Tweet', component: Tweet, steps: 1 },
+    {
+        id: 11,
+        title: 'Should you give it a go?',
+        component: ShouldITryIt,
+        steps: 1,
+    },
+    { id: 12, title: 'Comparison', component: Comparison, steps: 2 },
+    { id: 13, title: 'Thank You', component: ThankYou, steps: 1 },
+    { id: 14, title: 'Social links', component: SocialLinks, steps: 1 },
 ];
