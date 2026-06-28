@@ -17,7 +17,7 @@ const baseOptions = [
     },
     {
         platform: 'Railway / Render',
-        cheap: '✅',
+        cheap: '🟡',
         simple: '✅',
         scalable: '🟡',
         laravelNative: '❌',

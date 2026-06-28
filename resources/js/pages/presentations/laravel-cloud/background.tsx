@@ -22,7 +22,7 @@ export default function Background() {
                         </li>
                     </ul>
                 </li>
-                <li>Happy Laravel Forge user</li>
+                <li>Happy Laravel Forge customer</li>
             </ul>
         </div>
     );
