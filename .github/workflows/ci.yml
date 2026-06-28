@@ -40,6 +40,15 @@ jobs:
       - name: Install Frontend Dependencies
         run: bun install --frozen-lockfile
 
+      - name: Formatting Checks Frontend
+        run: bun run format:check
+
+      - name: Lint Frontend
+        run: bun run lint
+
+      - name: Type-check and Build Assets
+        run: bun run build
+
       - name: Copy Environment File
         run: cp .env.example .env
 
@@ -51,15 +60,6 @@ jobs:
 
       - name: Tests
         run: composer test
-
-      - name: Formatting Checks Frontend
-        run: bun run format:check
-
-      - name: Lint Frontend
-        run: bun run lint
-
-      - name: Type-check and Build Assets
-        run: bun run build
 
       - name: Trigger deployment
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
