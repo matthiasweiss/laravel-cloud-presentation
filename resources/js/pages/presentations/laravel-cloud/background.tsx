@@ -1,6 +1,6 @@
 export default function Background() {
     return (
-        <div className="flex h-full flex-col items-center justify-center px-20 text-center">
+        <div className="flex h-full flex-col items-center px-20 pt-30 text-center">
             <h1 className="text-5xl font-bold tracking-tight text-white">
                 Background
             </h1>
@@ -22,7 +22,7 @@ export default function Background() {
                         </li>
                     </ul>
                 </li>
-                <li>Long-time Laravel Forge user</li>
+                <li>Happy Laravel Forge user</li>
             </ul>
         </div>
     );

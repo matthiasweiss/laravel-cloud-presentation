@@ -8,7 +8,7 @@
 - Slides are displayed inside a large centered 16:9 frame with `bg-[#0a0a0a]`.
 - The area behind the slide frame uses a diagonal repeating-line pattern. Current spacing is `bg-[size:14px_14px]`.
 - Slide number / total belongs inside the slide frame at bottom-right, currently `text-sm`.
-- Text/content slides should keep the main slide content centered unless the user asks otherwise.
+- Text/content slides should align regular slide headers to the same vertical position using `pt-30` rather than vertical centering. Title/intro and special media slides may remain centered.
 - Special slides such as the intro, QR/image/barcode slide, embedded tweet slide, and other image/media-only slides may remain centered.
 - The embedded tweet slide is `tweet.tsx` and intentionally has no extra header, border, styled wrapper, or visible placeholder text around the tweet.
 - Do not use small uppercase eyebrow/subheadings above slide headings; keep headings simple.
