@@ -1,3 +1,4 @@
+import GenericSlide from './generic-slide';
 import type { SlideProps } from './slides';
 
 const baseOptions = [
@@ -63,26 +64,18 @@ export default function CommonDeploymentOptions({ step }: SlideProps) {
     ];
 
     return (
-        <div className="flex h-full flex-col items-center px-20 pt-30 text-center">
-            <h1 className="text-5xl font-bold tracking-tight text-white">
-                Common deployment options
-            </h1>
-
+        <GenericSlide title="Common deployment options">
             <div className="mt-10 w-full max-w-7xl overflow-hidden rounded-xl border border-neutral-800 text-left text-xl text-neutral-300">
                 <div className="grid grid-cols-6 bg-neutral-900 text-white">
                     <div className="col-span-2 px-6 py-4 font-semibold">
                         Platform
                     </div>
-                    <div className="px-6 py-4 text-center font-semibold">
-                        Cheap
-                    </div>
-                    <div className="px-6 py-4 text-center font-semibold">
-                        Simple
-                    </div>
-                    <div className="px-6 py-4 text-center font-semibold">
+                    <div className="py-4 text-center font-semibold">Cheap</div>
+                    <div className="py-4 text-center font-semibold">Simple</div>
+                    <div className="py-4 text-center font-semibold">
                         Scalable
                     </div>
-                    <div className="px-6 py-4 text-center font-semibold">
+                    <div className="py-4 text-center font-semibold">
                         "Laravel Native"
                     </div>
                 </div>
@@ -121,6 +114,6 @@ export default function CommonDeploymentOptions({ step }: SlideProps) {
                     })}
                 </div>
             </div>
-        </div>
+        </GenericSlide>
     );
 }

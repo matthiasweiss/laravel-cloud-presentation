@@ -1,8 +1,9 @@
 import AboutMe from './about-me';
 import Background from './background';
-import ButIsItActuallyThatSimple from './but-is-it-actually-that-simple';
+import LetsSeeIfItIsThisSimple from './lets-see-if-it-is-this-simple';
 import CommonDeploymentOptions from './common-deployment-options';
 import HeadsUp from './heads-up';
+import HowCanWeDeployLaravelApps from './how-can-we-deploy-laravel-apps';
 import ReactionsSlide from './reactions-slide';
 import ThankYou from './thank-you';
 import Title from './title';
@@ -27,17 +28,23 @@ export const slides: SlideDefinition[] = [
     { id: 4, title: 'What this is', component: HeadsUp, steps: 1 },
     {
         id: 5,
+        title: 'How can we deploy Laravel apps?',
+        component: HowCanWeDeployLaravelApps,
+        steps: 1,
+    },
+    {
+        id: 6,
         title: 'Common deployment options',
         component: CommonDeploymentOptions,
         steps: 2,
     },
     {
-        id: 6,
-        title: 'But is it actually that simple?',
-        component: ButIsItActuallyThatSimple,
+        id: 7,
+        title: "Let's see if it is this simple!",
+        component: LetsSeeIfItIsThisSimple,
         steps: 1,
     },
-    { id: 7, title: 'Reactions', component: ReactionsSlide, steps: 1 },
-    { id: 8, title: 'Taylor Tweet', component: Tweet, steps: 1 },
-    { id: 9, title: 'Thank You', component: ThankYou, steps: 1 },
+    { id: 8, title: 'Reactions', component: ReactionsSlide, steps: 1 },
+    { id: 9, title: 'Taylor Tweet', component: Tweet, steps: 1 },
+    { id: 10, title: 'Thank You', component: ThankYou, steps: 1 },
 ];

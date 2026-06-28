@@ -1,9 +1,8 @@
+import GenericSlide from './generic-slide';
+
 export default function Background() {
     return (
-        <div className="flex h-full flex-col items-center px-20 pt-30 text-center">
-            <h1 className="text-5xl font-bold tracking-tight text-white">
-                Background
-            </h1>
+        <GenericSlide title="Background">
             <ul className="mt-10 max-w-5xl list-disc space-y-5 pl-8 text-left text-2xl text-neutral-300">
                 <li>
                     Laravel is not part of my day-to-day work
@@ -24,6 +23,6 @@ export default function Background() {
                 </li>
                 <li>Happy Laravel Forge customer</li>
             </ul>
-        </div>
+        </GenericSlide>
     );
 }
