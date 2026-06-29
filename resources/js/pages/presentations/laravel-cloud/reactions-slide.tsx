@@ -5,7 +5,7 @@ export default function ReactionsSlide({ reactionsUrl }: SlideProps) {
 
     return (
         <div className="flex h-full flex-col items-center justify-center text-center">
-            <h2 className="text-5xl font-bold text-white">Scan me!</h2>
+            <h2 className="text-5xl font-bold text-neutral-950">Scan me!</h2>
             <div className="mt-10 rounded-3xl bg-white p-6 shadow-2xl">
                 <img
                     src={barcodeUrl}

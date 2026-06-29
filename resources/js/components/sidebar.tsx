@@ -20,17 +20,17 @@ export default function Sidebar({
     return (
         <aside
             className={cn(
-                'fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-neutral-800 bg-neutral-950 transition-transform duration-200',
+                'fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-neutral-200 bg-white transition-transform duration-200',
                 visible ? 'translate-x-0' : '-translate-x-full',
             )}
         >
-            <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-3">
-                <span className="text-sm font-medium text-neutral-400">
+            <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
+                <span className="text-sm font-medium text-neutral-600">
                     Slides
                 </span>
                 <button
                     onClick={onClose}
-                    className="rounded-md p-1 text-neutral-500 transition-colors hover:bg-neutral-800 hover:text-neutral-300"
+                    className="rounded-md p-1 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800"
                 >
                     <svg
                         className="h-4 w-4"
@@ -57,11 +57,11 @@ export default function Sidebar({
                         className={cn(
                             'mb-1 block rounded-lg px-3 py-2 text-sm transition-colors',
                             currentSlide === slide.id
-                                ? 'bg-neutral-800 text-white'
-                                : 'text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200',
+                                ? 'bg-neutral-200 text-neutral-950'
+                                : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950',
                         )}
                     >
-                        <span className="mr-2 text-neutral-600">
+                        <span className="mr-2 text-neutral-400">
                             {slide.id}.
                         </span>
                         {slide.title}

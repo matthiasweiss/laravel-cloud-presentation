@@ -4,7 +4,7 @@ export default function AboutMe() {
     return (
         <GenericSlide title="About me">
             <div className="mt-16 flex w-full max-w-5xl items-center justify-center gap-12">
-                <ul className="list-disc space-y-4 text-left text-2xl text-neutral-300">
+                <ul className="list-disc space-y-4 text-left text-2xl text-neutral-700">
                     <li>Full Stack Developer from Vienna</li>
                     <li>Laravel fan ever since HTL</li>
                     <li>Sports enthusiast and guitar player</li>

@@ -87,7 +87,7 @@ export default function ReactionBar({ presentationSlug }: ReactionBarProps) {
 
     return (
         <div className="relative">
-            <div className="flex items-center justify-center gap-2 rounded-t-xl border border-neutral-800 border-b-neutral-900 bg-neutral-900 px-4 py-3">
+            <div className="flex items-center justify-center gap-2 rounded-t-xl border border-neutral-200 bg-white px-4 py-3 shadow-sm">
                 {REACTIONS.map(({ emoji, label }) => (
                     <button
                         key={label}

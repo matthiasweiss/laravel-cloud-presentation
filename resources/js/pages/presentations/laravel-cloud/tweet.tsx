@@ -1,15 +1,6 @@
 import ExternalLink from '@/components/external-link';
+import { loadTwitterWidgets } from '@/lib/twitter-widgets';
 import { useEffect, useRef } from 'react';
-
-declare global {
-    interface Window {
-        twttr?: {
-            widgets?: {
-                load: (element?: HTMLElement) => void;
-            };
-        };
-    }
-}
 
 const tweetUrl = 'https://x.com/taylorotwell/status/2068467375486255495';
 const blogUrl =
@@ -19,24 +10,7 @@ export default function Tweet() {
     const containerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (window.twttr?.widgets) {
-            window.twttr.widgets.load(containerRef.current ?? undefined);
-            return;
-        }
-
-        const existingScript = document.querySelector(
-            'script[src="https://platform.twitter.com/widgets.js"]',
-        );
-
-        if (existingScript) {
-            return;
-        }
-
-        const script = document.createElement('script');
-        script.src = 'https://platform.twitter.com/widgets.js';
-        script.async = true;
-        script.charset = 'utf-8';
-        document.body.appendChild(script);
+        loadTwitterWidgets(containerRef.current);
     }, []);
 
     return (
@@ -45,28 +19,34 @@ export default function Tweet() {
             className="grid h-full grid-cols-2 items-center gap-10 px-16 lg:px-40"
         >
             <div className="text-left">
-                <h2 className="text-4xl font-bold text-white">
+                <h2 className="text-4xl font-bold text-neutral-950">
                     Regarding cold starts
                 </h2>
-                <div className="flex flex-col gap-4">
-                    <ul className="mt-6 list-disc space-y-4 pl-6 text-xl leading-relaxed text-neutral-300">
-                        <li>
-                            New queue workers can take 10+ seconds to spin up.
-                        </li>
-                        <li>
-                            That delay matters most for low-volume queues that
-                            scale to zero.
-                        </li>
-                        <li>Will probably be fixed very soon</li>
-                    </ul>
-                    <ExternalLink href={blogUrl}>Laravel Blog</ExternalLink>
-                </div>
+                <ul className="mt-6 list-disc space-y-4 pl-6 text-xl leading-relaxed text-neutral-700">
+                    <li>
+                        New queue workers can take 10+ seconds to spin up.
+                    </li>
+                    <li>
+                        That delay matters most for low-volume queues that
+                        scale to zero.
+                    </li>
+                    <li>Will probably be fixed very soon</li>
+                    <li>
+                        Read more on the{' '}
+                        <ExternalLink
+                            href={blogUrl}
+                            className="text-xl text-neutral-700 decoration-neutral-300"
+                        >
+                            Laravel Blog
+                        </ExternalLink>
+                    </li>
+                </ul>
             </div>
 
             <div className="flex justify-end">
                 <blockquote
                     className="twitter-tweet"
-                    data-theme="dark"
+                    data-theme="light"
                     data-dnt="true"
                     data-conversation="none"
                 >

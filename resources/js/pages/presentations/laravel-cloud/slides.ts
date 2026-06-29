@@ -46,7 +46,7 @@ export const slides: SlideDefinition[] = [
         id: 7,
         title: 'Common deployment options',
         component: CommonDeploymentOptions,
-        steps: 2,
+        steps: 3,
     },
     {
         id: 8,

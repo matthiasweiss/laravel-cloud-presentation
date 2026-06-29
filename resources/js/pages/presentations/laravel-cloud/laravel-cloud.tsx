@@ -7,6 +7,7 @@ import {
     useState,
 } from 'react';
 import Sidebar from '@/components/sidebar';
+import { loadTwitterWidgets } from '@/lib/twitter-widgets';
 import { cn } from '@/lib/utils';
 import { slides } from './slides';
 
@@ -140,6 +141,10 @@ export default function LaravelCloud({
     }, [step, syncUrlStep]);
 
     useEffect(() => {
+        loadTwitterWidgets();
+    }, []);
+
+    useEffect(() => {
         function handleKeyDown(e: KeyboardEvent) {
             if (e.ctrlKey || e.metaKey) {
                 if (e.key === 'b' || e.key === 'B') {
@@ -189,7 +194,7 @@ export default function LaravelCloud({
 
     if (!SlideComponent) {
         return (
-            <div className="flex h-screen items-center justify-center bg-[#0a0a0a] text-white">
+            <div className="flex h-screen items-center justify-center bg-white text-neutral-950">
                 <p>Slide not found</p>
             </div>
         );
@@ -197,10 +202,15 @@ export default function LaravelCloud({
 
     return (
         <>
-            <Head title={`${presentation.label} — Slide ${slide}`} />
+            <Head title={`${presentation.label} — Slide ${slide}`}>
+                <link rel="preconnect" href="https://platform.twitter.com" />
+                <link rel="preconnect" href="https://syndication.twitter.com" />
+                <link rel="preconnect" href="https://cdn.syndication.twimg.com" />
+                <link rel="preconnect" href="https://pbs.twimg.com" />
+            </Head>
 
-            <div className="relative flex h-screen flex-col overflow-hidden bg-neutral-950 text-white">
-                <div className="pointer-events-none absolute inset-0 bg-[image:repeating-linear-gradient(315deg,_var(--pattern-fg)_0,_var(--pattern-fg)_1px,_transparent_0,_transparent_50%)] bg-[size:14px_14px] bg-fixed [--pattern-fg:rgb(255_255_255_/_0.1)]" />
+            <div className="relative flex h-screen flex-col overflow-hidden bg-neutral-100 text-neutral-950">
+                <div className="pointer-events-none absolute inset-0 bg-[image:repeating-linear-gradient(315deg,_var(--pattern-fg)_0,_var(--pattern-fg)_1px,_transparent_0,_transparent_50%)] bg-[size:14px_14px] bg-fixed [--pattern-fg:rgb(0_0_0_/_0.06)]" />
 
                 <Sidebar
                     slides={slides}
@@ -217,14 +227,14 @@ export default function LaravelCloud({
                     )}
                 >
                     <main className="flex flex-1 items-center justify-center p-4">
-                        <div className="relative aspect-video w-full max-w-[min(96vw,calc((100vh-2rem)*16/9))] overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a] shadow-2xl">
+                        <div className="relative aspect-video w-full max-w-[min(96vw,calc((100vh-2rem)*16/9))] overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl">
                             <SlideComponent
                                 step={step}
                                 reactionsUrl={reactionsUrl}
                             />
 
                             {footerVisible && (
-                                <div className="absolute right-5 bottom-4 text-sm text-neutral-600">
+                                <div className="absolute right-5 bottom-4 text-sm text-neutral-400">
                                     {slide}/{slides.length}
                                 </div>
                             )}
