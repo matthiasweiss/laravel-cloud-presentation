@@ -60,9 +60,9 @@ export const slides: SlideDefinition[] = [
         id: 11,
         title: 'Should you give it a go?',
         component: ShouldITryIt,
-        steps: 1,
+        steps: 2,
     },
-    { id: 12, title: 'Comparison', component: Comparison, steps: 2 },
+    { id: 12, title: 'Pros and cons', component: Comparison, steps: 2 },
     { id: 13, title: 'Thank You', component: ThankYou, steps: 1 },
     { id: 14, title: 'Social links', component: SocialLinks, steps: 1 },
 ];

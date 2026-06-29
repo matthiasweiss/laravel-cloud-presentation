@@ -50,24 +50,6 @@ export default function SocialLinks() {
         <div className="flex h-full items-center justify-center px-20">
             <div className="grid w-fit grid-cols-[auto_auto] items-center gap-x-6 gap-y-8">
                 <a
-                    href={githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="GitHub profile"
-                    className={linkClass}
-                >
-                    <GithubIcon />
-                </a>
-                <a
-                    href={githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={textLinkClass}
-                >
-                    matthiasweiss
-                </a>
-
-                <a
                     href={xUrl}
                     target="_blank"
                     rel="noreferrer"
@@ -101,6 +83,24 @@ export default function SocialLinks() {
                     className={textLinkClass}
                 >
                     matthiasweiss.at
+                </a>
+
+                <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GitHub profile"
+                    className={linkClass}
+                >
+                    <GithubIcon />
+                </a>
+                <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={textLinkClass}
+                >
+                    matthiasweiss
                 </a>
             </div>
         </div>
