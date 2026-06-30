@@ -32,11 +32,11 @@ export default function Comparison({ step }: SlideProps) {
                 </h2>
                 <ul className="mt-6 list-disc space-y-4 pl-6 text-2xl text-neutral-700">
                     <li>You like to manage servers</li>
-                    <li>Azure or GCP is your default cloud</li>
                     <li>
                         You need non-Laravel workloads and want a unified
                         provider
                     </li>
+                    <li>Azure or GCP is your default cloud</li>
                     <li>You need platform-layer ownership</li>
                 </ul>
             </section>
