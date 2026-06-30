@@ -1,6 +1,6 @@
 export default function Title() {
     return (
-        <div className="flex h-full flex-col items-center justify-center text-center">
+        <div className="relative flex h-full flex-col items-center justify-center text-center">
             <h1 className="flex items-center justify-center gap-5 text-6xl font-bold tracking-tight text-neutral-950">
                 <svg
                     aria-hidden="true"
@@ -18,7 +18,10 @@ export default function Title() {
                 <span>Laravel Cloud for Small Teams</span>
             </h1>
             <p className="mt-6 text-3xl text-neutral-500">
-                A practical look from a lazy solo developer
+                A practical look from a solo developer
+            </p>
+            <p className="absolute bottom-10 left-12 text-xl text-neutral-500">
+                Matthias Weiß
             </p>
         </div>
     );

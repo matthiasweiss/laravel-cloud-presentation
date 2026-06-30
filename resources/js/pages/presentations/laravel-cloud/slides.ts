@@ -2,6 +2,7 @@ import AboutMe from './about-me';
 import Background from './background';
 import CommonDeploymentOptions from './common-deployment-options';
 import Comparison from './comparison';
+import FeatureShowcase from './feature-showcase';
 import LetsSeeIfItIsThisSimple from './lets-see-if-it-is-this-simple';
 import HeadsUp from './heads-up';
 import HowCanWeDeployLaravelApps from './how-can-we-deploy-laravel-apps';
@@ -63,6 +64,12 @@ export const slides: SlideDefinition[] = [
         steps: 2,
     },
     { id: 12, title: 'Pros and cons', component: Comparison, steps: 2 },
-    { id: 13, title: 'Thank You', component: ThankYou, steps: 1 },
-    { id: 14, title: 'Social links', component: SocialLinks, steps: 1 },
+    {
+        id: 13,
+        title: 'Features I could not mention',
+        component: FeatureShowcase,
+        steps: 1,
+    },
+    { id: 14, title: 'Thank You', component: ThankYou, steps: 1 },
+    { id: 15, title: 'Social links', component: SocialLinks, steps: 1 },
 ];
